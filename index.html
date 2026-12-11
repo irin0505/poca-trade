@@ -1436,10 +1436,11 @@
     }
   }
   function netErrorMessage(err) {
-    if (err && err.status === 401) return '서버 인증에 문제가 있어요. 잠시 후 다시 시도해 주세요';
-    if (err && err.status === 403) return '이 요청을 처리할 권한이 없어요';
-    if (err && err.status >= 500) return '서버가 잠시 응답하지 않아요. 잠시 후 다시 시도해 주세요';
-    return '서버에 연결하지 못했어요. 네트워크를 확인하고 다시 시도해 주세요';
+    var detail = err ? (' [' + (err.status || 0) + ': ' + (err.message || '') + ']') : '';
+    if (err && err.status === 401) return '서버 인증에 문제가 있어요. 잠시 후 다시 시도해 주세요' + detail;
+    if (err && err.status === 403) return '이 요청을 처리할 권한이 없어요' + detail;
+    if (err && err.status >= 500) return '서버가 잠시 응답하지 않아요. 잠시 후 다시 시도해 주세요' + detail;
+    return '서버에 연결하지 못했어요. 네트워크를 확인하고 다시 시도해 주세요' + detail;
   }
   function timeHm(ts) {
     var d = new Date(ts || 0);
