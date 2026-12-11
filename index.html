@@ -1001,7 +1001,7 @@
   var MAX_ACTIVE_PER_HANDLE = 5;
 
   /* Supabase — 공개 배포용 프로젝트 (publishable 키만 사용) */
-  var SUPABASE_URL = 'https://ymliqrobxtboqdwybiud.supabase.co';
+  var SUPABASE_URL = 'https://ymtiqrobxtboqdwybiud.supabase.co';
   var SUPABASE_KEY = 'sb_publishable_hG1s9X1vPDeuxzBAC4zeUQ_sO0w3AkN';
 
   var K_NORMAL = '일반포카';
@@ -1099,11 +1099,10 @@
   }
 
   /* ---------- Supabase REST 연동 (외부 스크립트 없이 내장 fetch) ---------- */
-  function apiHeaders() {
-    return {
-      'apikey': SUPABASE_KEY,
-      'Content-Type': 'application/json'
-    };
+  function apiHeaders(hasBody) {
+    var h = { 'apikey': SUPABASE_KEY };
+    if (hasBody) h['Content-Type'] = 'application/json';
+    return h;
   }
   function apiError(txt, status) {
     var msg = '';
@@ -1119,8 +1118,9 @@
   }
   function api(path, init) {
     var opts = init || {};
-    var req = { method: opts.method || 'GET', headers: apiHeaders() };
-    if (opts.body !== undefined) req.body = JSON.stringify(opts.body);
+    var hasBody = opts.body !== undefined;
+    var req = { method: opts.method || 'GET', headers: apiHeaders(hasBody) };
+    if (hasBody) req.body = JSON.stringify(opts.body);
     return fetch(SUPABASE_URL + path, req).then(function (res) {
       return res.text().then(function (txt) {
         if (!res.ok) throw apiError(txt, res.status);
