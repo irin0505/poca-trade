@@ -592,15 +592,16 @@
     text-decoration: underline; text-underline-offset: 3px;
   }
   .noticebar {
-    display: flex; align-items: baseline; justify-content: center; gap: 6px;
+    display: block;
     padding: 7px 14px;
     background: var(--notice-bg);
     border-bottom: 1px solid var(--notice-line);
     color: var(--notice-fg);
     font-size: 12px; font-weight: 600; line-height: 1.5;
     text-align: center;
+    text-wrap: balance;
   }
-  .noticebar .nbi { flex: none; font-size: 12px; }
+  .noticebar .nbi { margin-right: 1px; }
   .noticebar strong { font-weight: 800; }
   @media (min-width: 940px) { .noticebar { padding: 7px 22px; } }
   #adminErr[hidden] { display: none; }
@@ -746,8 +747,7 @@
 </header>
 
 <div class="noticebar" role="note">
-  <span class="nbi" aria-hidden="true">📢</span>
-  <span><strong>안내</strong> 본 교환 게시판은 <strong>12월 27일(일)</strong> 운영 종료 예정입니다. 진행 중인 교환은 종료 전까지 마무리해 주세요!</span>
+  <p><span class="nbi" aria-hidden="true">📢</span> <strong>안내</strong> 본 교환 게시판은 <strong>12월 27일(일)</strong> 운영 종료 예정입니다. 진행 중인 교환은 종료 전까지 마무리해 주세요!</p>
 </div>
 
 <div class="adminbar" id="adminBar" hidden>
