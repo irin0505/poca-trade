@@ -43,6 +43,9 @@
     --header-bg: rgba(255, 255, 255, .9);
     --toast-bg: #11151B;
     --toast-fg: #FFFFFF;
+    --notice-bg: #FDF3E2;
+    --notice-line: #F1DFBC;
+    --notice-fg: #8A5A15;
     --radius: 16px;
   }
   html[data-theme="dark"] {
@@ -71,6 +74,9 @@
     --header-bg: rgba(20, 24, 30, .9);
     --toast-bg: #EDEFF3;
     --toast-fg: #11151B;
+    --notice-bg: #2A2213;
+    --notice-line: #4A3A18;
+    --notice-fg: #EBC98C;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -585,6 +591,18 @@
     color: var(--accent); font-weight: 800; font-size: 12px;
     text-decoration: underline; text-underline-offset: 3px;
   }
+  .noticebar {
+    display: flex; align-items: baseline; justify-content: center; gap: 6px;
+    padding: 7px 14px;
+    background: var(--notice-bg);
+    border-bottom: 1px solid var(--notice-line);
+    color: var(--notice-fg);
+    font-size: 12px; font-weight: 600; line-height: 1.5;
+    text-align: center;
+  }
+  .noticebar .nbi { flex: none; font-size: 12px; }
+  .noticebar strong { font-weight: 800; }
+  @media (min-width: 940px) { .noticebar { padding: 7px 22px; } }
   #adminErr[hidden] { display: none; }
   #adminSheet.shake .sheet-panel { animation: pwshake .34s ease; }
   @media (min-width: 940px) {
@@ -726,6 +744,11 @@
     <button class="adminlink" type="button" data-act="admin-open" aria-label="관리자 모드">관리자</button>
   </div>
 </header>
+
+<div class="noticebar" role="note">
+  <span class="nbi" aria-hidden="true">📢</span>
+  <span><strong>안내</strong> 본 교환 게시판은 <strong>12월 20일(일)</strong> 운영 종료 예정입니다. 진행 중인 교환은 종료 전까지 마무리해 주세요!</span>
+</div>
 
 <div class="adminbar" id="adminBar" hidden>
   <span>관리자 모드 ON</span>
